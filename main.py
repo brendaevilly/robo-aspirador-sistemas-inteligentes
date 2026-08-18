@@ -7,7 +7,7 @@ SUJEIRA = 1
 ROBO = 2
 
 # le e valida entradas
-def ler_dimensoes():
+def le_dimensoes():
     while True:
         try:
             linhas = int(input("Linhas: "))
@@ -18,6 +18,15 @@ def ler_dimensoes():
             return linhas, colunas
         except ValueError:
             print("Digite um número inteiro válido.")
+
+# seleciona randomicamente celula livre
+def gera_posicao_livre_aleatoria(sala, linhas, colunas):
+    x = random.randint(0, linhas - 1)
+    y = random.randint(0, colunas - 1)
+    while sala[x][y] != LIVRE:
+        x = random.randint(0, linhas - 1)
+        y = random.randint(0, colunas - 1)
+    return x, y
 
 def plotar_obstaculos_e_sujeiras(obstaculos, sujeira, sala):
     
@@ -64,18 +73,8 @@ def plotar_robo(sala):
 
     return sala
 
-sala = plotar_obstaculos_e_sujeiras(obstaculos, sujeira, sala)
-contador_sujeira,contador_obstaculos = conferir_sala(sala,linhas,colunas,obstaculos,sujeira)
-sala = plotar_robo(sala)
-
-for linha in sala:
-    print(linha)
-
-print(f"Sujeiras: {contador_sujeira}")
-print(f"Obstaculos: {contador_obstaculos}")
-
 if __name__ == "__main__":
-    linhas, colunas = ler_dimensoes()
+    linhas, colunas = le_dimensoes()
 
     sala = [[LIVRE for _ in range(colunas)] for _ in range(linhas)]
 
