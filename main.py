@@ -43,18 +43,19 @@ def plotar_obstaculos_e_sujeiras(sala, linhas, colunas):
 
     return sala, qtd_obstaculos, qtd_sujeira
 
-def conferir_sala(sala,linha,coluna, obstaculos,sujeira):
+# conta os itens da sala para verificacoes futuras
+def conferir_sala(sala,linha,coluna):
     contador_sujeira=0
     contador_obstaculos=0
 
     for lin in range(linha):
         for col in range(coluna):
-            if sala[lin][col] == -1:
+            if sala[lin][col] == OBSTACULO:
                 contador_obstaculos += 1
-            elif sala[lin][col]== 1:
+            elif sala[lin][col]== SUJEIRA:
                 contador_sujeira += 1
 
-    return contador_sujeira,contador_obstaculos
+    return contador_sujeira, contador_obstaculos
 
 # coloca robo na sala, pode por me espaço livre ou em cima da sujeira
 def posicionar_robo(sala, linhas, colunas):
@@ -66,7 +67,13 @@ if __name__ == "__main__":
     linhas, colunas = le_dimensoes()
 
     sala = [[LIVRE for _ in range(colunas)] for _ in range(linhas)]
+    sala, qtd_obstaculos, qtd_sujeira = plotar_obstaculos_e_sujeiras(sala, linhas, colunas)
+    sala = posicionar_robo(sala, linhas, colunas)
 
+    contador_sujeira, contador_obstaculos = conferir_sala(sala, linhas, colunas)
+
+    print(f"Sujeiras: {contador_sujeira}")
+    print(f"Obstaculos: {contador_obstaculos}")
 
 
 
