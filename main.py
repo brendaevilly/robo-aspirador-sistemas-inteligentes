@@ -1,12 +1,23 @@
 import random
 
-linhas = int(input("Linhas: "))
-colunas = int(input("Colunas: "))
+# define constantes
+LIVRE = 0
+OBSTACULO = -1
+SUJEIRA = 1
+ROBO = 2
 
-obstaculos = (linhas*colunas)*0.2
-sujeira = (linhas*colunas)*0.1
-
-sala = [[0 for _ in range(colunas)] for _ in range(linhas)]
+# le e valida entradas
+def ler_dimensoes():
+    while True:
+        try:
+            linhas = int(input("Linhas: "))
+            colunas = int(input("Colunas: "))
+            if linhas < 2 or colunas < 2:
+                print("Use pelo menos 2 linhas e 2 colunas.")
+                continue
+            return linhas, colunas
+        except ValueError:
+            print("Digite um número inteiro válido.")
 
 def plotar_obstaculos_e_sujeiras(obstaculos, sujeira, sala):
     
@@ -62,6 +73,12 @@ for linha in sala:
 
 print(f"Sujeiras: {contador_sujeira}")
 print(f"Obstaculos: {contador_obstaculos}")
+
+if __name__ == "__main__":
+    linhas, colunas = ler_dimensoes()
+
+    sala = [[LIVRE for _ in range(colunas)] for _ in range(linhas)]
+
 
 
 
