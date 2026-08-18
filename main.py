@@ -19,7 +19,7 @@ def le_dimensoes():
         except ValueError:
             print("Digite um número inteiro válido.")
 
-# seleciona randomicamente celula livre
+# seleciona randomicamente espaco livre na sala
 def gera_posicao_livre_aleatoria(sala, linhas, colunas):
     x = random.randint(0, linhas - 1)
     y = random.randint(0, colunas - 1)
@@ -28,26 +28,20 @@ def gera_posicao_livre_aleatoria(sala, linhas, colunas):
         y = random.randint(0, colunas - 1)
     return x, y
 
-def plotar_obstaculos_e_sujeiras(obstaculos, sujeira, sala):
-    
-    for _ in range(int(obstaculos)):
-        x = random.randint(0, linhas-1)
-        y = random.randint(0, colunas-1)
-        while sala[x][y] != 0:
-            x = random.randint(0, linhas-1)
-            y = random.randint(0, colunas-1)
-        sala[x][y] = -1
+# coloca obstaculos e sujeiras na sala
+def plotar_obstaculos_e_sujeiras(sala, linhas, colunas):
+    qtd_obstaculos = int(linhas * colunas * 0.2)
+    qtd_sujeira = int(linhas * colunas * 0.1)
 
-    for _ in range(int(sujeira)):
-        x = random.randint(0, linhas-1)
-        y = random.randint(0, colunas-1)
-        while sala[x][y] != 0:
-            x = random.randint(0, linhas-1)
-            y = random.randint(0, colunas-1)
+    for _ in range(qtd_obstaculos):
+        x, y = gera_posicao_livre_aleatoria(sala, linhas, colunas)
+        sala[x][y] = OBSTACULO
 
-        sala[x][y] = 1
+    for _ in range(qtd_sujeira):
+        x, y = gera_posicao_livre_aleatoria(sala, linhas, colunas)
+        sala[x][y] = SUJEIRA
 
-    return sala
+    return sala, qtd_obstaculos, qtd_sujeira
 
 def conferir_sala(sala,linha,coluna, obstaculos,sujeira):
     contador_sujeira=0
