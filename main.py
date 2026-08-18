@@ -20,10 +20,10 @@ def le_dimensoes():
             print("Digite um número inteiro válido.")
 
 # seleciona randomicamente espaco livre na sala
-def gera_posicao_livre_aleatoria(sala, linhas, colunas):
+def gera_posicao_livre_aleatoria(sala, linhas, colunas, ocupado=lambda v: v != LIVRE):
     x = random.randint(0, linhas - 1)
     y = random.randint(0, colunas - 1)
-    while sala[x][y] != LIVRE:
+    while ocupado(sala[x][y]):
         x = random.randint(0, linhas - 1)
         y = random.randint(0, colunas - 1)
     return x, y
@@ -56,15 +56,10 @@ def conferir_sala(sala,linha,coluna, obstaculos,sujeira):
 
     return contador_sujeira,contador_obstaculos
 
-
-def plotar_robo(sala):
-    x = random.randint(0, linhas-1)
-    y = random.randint(0, colunas-1)
-    while sala[x][y] == -1:
-        x = random.randint(0, linhas-1)
-        y = random.randint(0, colunas-1)
-    sala[x][y] = 2
-
+# coloca robo na sala, pode por me espaço livre ou em cima da sujeira
+def posicionar_robo(sala, linhas, colunas):
+    x, y = gera_posicao_livre_aleatoria(sala, linhas, colunas, ocupado=lambda v: v == OBSTACULO)
+    sala[x][y] = ROBO
     return sala
 
 if __name__ == "__main__":
